@@ -3,6 +3,7 @@ package api
 import (
 	"fmt"
 	"log/slog"
+	"math/rand"
 	"strconv"
 	"time"
 
@@ -16,7 +17,7 @@ const requestIDKey contextKey = "request_id"
 
 func RequestIDMiddleware() gin.HandlerFunc {
 	return func(c *gin.Context) {
-		id := fmt.Sprintf("%d", time.Now().UnixNano())
+		id := fmt.Sprintf("%d-%d", time.Now().UnixNano(), rand.Int63())
 		c.Header("X-Request-ID", id)
 		c.Set(string(requestIDKey), id)
 		c.Next()

@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"log/slog"
+	"math"
 	"net/http"
 	"strconv"
 	"time"
@@ -103,7 +104,7 @@ func (f *BinanceFetcher) FetchPrices(ctx context.Context, assets []string) ([]mo
 			continue
 		}
 
-		if binanceInvert[asset] && price != 0 {
+		if binanceInvert[asset] && math.Abs(price) >= 1e-10 {
 			price = 1.0 / price
 		}
 
