@@ -1,0 +1,19 @@
+server:
+  port: 8080
+  host: "0.0.0.0"
+monitor:
+  fetch_interval_seconds: 30
+  assets:
+    - USDT
+    - USDC
+    - DAI
+thresholds:
+  warning_deviation: 0.005
+  critical_deviation: 0.02
+alerting:
+  debounce_seconds: 60
+log:
+  level: "info"
+sources:
+  coingecko_base_url: "https://api.coingecko.com/api/v3"
+  binance_base_url: "https://api.binance.com"

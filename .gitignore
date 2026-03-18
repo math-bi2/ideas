@@ -1,0 +1,17 @@
+# Binaries
+monitor
+*.exe
+
+# Go
+vendor/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Env
+.env
+
+# Logs
+*.log
